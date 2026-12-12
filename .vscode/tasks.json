@@ -1,0 +1,70 @@
+{
+  // ContractIQ local run. Ctrl+Shift+B starts everything (database, API, website).
+  // Other tasks: Ctrl+Shift+P -> "Tasks: Run Task". Stop: "ContractIQ: Stop all".
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ContractIQ: Start all",
+      "dependsOrder": "sequence",
+      "dependsOn": ["Database: start", "Servers: start"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Servers: start",
+      "dependsOn": ["API (port 8000)", "Website (port 3100)"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Database: start",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/dev-db.ps1"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "panel": "shared", "reveal": "silent" },
+      "problemMatcher": []
+    },
+    {
+      "label": "API (port 8000)",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/dev-api.ps1", "-AllowDemo"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "contractiq" },
+      "problemMatcher": {
+        "pattern": { "regexp": "^__never__$" },
+        "background": { "activeBegin": true, "beginsPattern": "alembic|Started server", "endsPattern": "Application startup complete" }
+      }
+    },
+    {
+      "label": "Website (port 3100)",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/dev-web.ps1"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "contractiq" },
+      "problemMatcher": {
+        "pattern": { "regexp": "^__never__$" },
+        "background": { "activeBegin": true, "beginsPattern": "Next\\.js", "endsPattern": "Ready in|Local:" }
+      }
+    },
+    {
+      "label": "Open website",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-Command", "Start-Process http://localhost:3100"],
+      "presentation": { "reveal": "never" },
+      "problemMatcher": []
+    },
+    {
+      "label": "ContractIQ: Stop all",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/stop-all.ps1"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}
