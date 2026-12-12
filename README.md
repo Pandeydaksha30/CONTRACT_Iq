@@ -122,6 +122,23 @@ scripts/            start the API and website locally (PowerShell)
 | `components/` | Notes per component (search, hearing, citations, extraction, ...) |
 | `archive/midviva/` | The mid-viva eContractIQ prototype: code and architecture |
 
+## Run it in the cloud (GitHub Codespaces)
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Pandeydaksha30/CONTRACT_Iq?quickstart=1)
+
+One click starts the whole app (database, API, website) in a cloud machine; nothing to install.
+
+1. Click the button, sign in to GitHub, paste a Gemini API key when asked (free at
+   https://aistudio.google.com/apikey), and press *Create codespace*.
+2. The first start takes about 10 minutes (packages, OCR, loading the public orders). Later starts
+   take about a minute.
+3. The website opens by itself. If not: *Ports* tab > port 3100 (*Website*) > globe icon.
+
+The website address is private to you by default. To share it, right-click port 3100 in the
+*Ports* tab > *Port Visibility* > *Public*. Anyone with the address can then use the app and your
+Gemini key, so share it only for a demo. Stop the codespace afterwards (free accounts get about 60
+hours a month): https://github.com/codespaces
+
 ## How to run (Windows, PowerShell)
 
 Needs Python 3.12 with [uv](https://docs.astral.sh/uv/), Node 20+, Docker Desktop and Tesseract OCR.

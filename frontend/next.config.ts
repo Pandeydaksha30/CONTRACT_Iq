@@ -33,6 +33,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // No Next.js badge in the corner during local demos (it never appears in production anyway).
   devIndicators: false,
+  // GitHub Codespaces serves the dev server at https://<codespace>-3100.app.github.dev.
+  allowedDevOrigins: ["*.app.github.dev"],
   // Model calls (fact extraction, document answers) can take minutes when Gemini is busy and the
   // backend retries. Without this the local /api forwarding gives up after 30 s with a bare HTTP 500.
   experimental: { proxyTimeout: 600_000 },

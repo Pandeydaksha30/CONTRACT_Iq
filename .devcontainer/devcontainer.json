@@ -1,0 +1,30 @@
+{
+  // GitHub Codespaces: the whole app (database, API, website) in one cloud machine.
+  // Open: https://codespaces.new/Pandeydaksha30/CONTRACT_Iq?quickstart=1
+  "name": "ContractIQ",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "20" },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/git-lfs:1": {}
+  },
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  // Asked for when the codespace is created; stored by GitHub, never in the repository.
+  "secrets": {
+    "GEMINI_API_KEY": {
+      "description": "Google Gemini API key for fact extraction, Q&A and hearings (free at aistudio.google.com).",
+      "documentationUrl": "https://aistudio.google.com/apikey"
+    }
+  },
+  "forwardPorts": [3100, 8000],
+  "portsAttributes": {
+    "3100": { "label": "Website", "onAutoForward": "openBrowser" },
+    "8000": { "label": "API", "onAutoForward": "silent" }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] },
+    "vscode": { "extensions": ["ms-python.python", "dbaeumer.vscode-eslint"] }
+  }
+}
