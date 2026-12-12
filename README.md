@@ -1,4 +1,4 @@
-# ContractIQ
+#ContractIQ
 
 Real-estate contract intelligence and legal dispute support for home buyers in India.
 
