@@ -10,7 +10,7 @@ stage the moment it starts ("The buyer's advocate is preparing arguments", "The 
 ```text
 FastAPI job (Render) ──POST /progress + shared secret──► Convex HTTP action ──► progress table
                                                                                      │ subscription
-Browser (Vercel) ◄── stages, status ──────────────────────── progress.byToken ◄──────┘
+Browser          ◄── stages, status ──────────────────────── progress.byToken ◄──────┘
 Browser ──► FastAPI: results, steps, arguments (as before, from PostgreSQL)
 ```
 
@@ -65,19 +65,6 @@ python -c "import secrets; print(secrets.token_hex(32))"
 4. **Point the website at Convex**: `NEXT_PUBLIC_CONVEX_URL` = `https://<deployment>.convex.cloud`
    (note **.cloud**). It is read at build time: it is also added to the Content Security Policy.
 5. Run a hearing on a demo case: the stages appear under the button as they start.
-
-## Production (Vercel + Render)
-
-- **Convex:** in the dashboard, use the project's *Production* deployment. Set
-  `CONTRACTIQ_PROGRESS_SECRET` there too (production and dev have separate variables). Create a
-  deploy key: Settings > Deploy Keys > Generate Production Deploy Key.
-- **Vercel** (Root Directory `frontend`): add `CONVEX_DEPLOY_KEY` (the deploy key). The build
-  command in `frontend/vercel.json` (`npm run build:vercel`) then pushes the Convex functions and
-  sets `NEXT_PUBLIC_CONVEX_URL` for the build automatically; without the key it builds as before.
-- **Render:** set `CONTRACTIQ_CONVEX_SITE_URL` (production `.convex.site` address) and
-  `CONTRACTIQ_CONVEX_SECRET` on `contractiq-api`.
-
-Check: start a hearing; in the Convex dashboard > Data > `progress`, a row appears and gains stages.
 
 ## Not verified yet
 

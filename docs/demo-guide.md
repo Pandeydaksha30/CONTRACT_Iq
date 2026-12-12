@@ -8,9 +8,9 @@ docs/run-local.md; test evidence is in docs/test-report.md.
 1. Start Docker Desktop, then run these in three PowerShell windows (details: docs/run-local.md):
 
    ```powershell
-   docker compose -f C:\Users\pande\Downloads\CONTRACT_IQ\contractiq\infra\docker-compose.yml up -d
-   powershell -ExecutionPolicy Bypass -File C:\Users\pande\Downloads\CONTRACT_IQ\contractiq\scripts\dev-api.ps1 -AllowDemo
-   powershell -ExecutionPolicy Bypass -File C:\Users\pande\Downloads\CONTRACT_IQ\contractiq\scripts\dev-web.ps1
+   docker compose -f infra\docker-compose.yml up -d
+   powershell -ExecutionPolicy Bypass -File scripts\dev-api.ps1 -AllowDemo
+   powershell -ExecutionPolicy Bypass -File scripts\dev-web.ps1
    ```
 
 2. Open http://localhost:3100 (website) and http://localhost:8000/docs (API) in two browser tabs.
@@ -19,7 +19,7 @@ docs/run-local.md; test evidence is in docs/test-report.md.
    and a ready demo case with:
 
    ```powershell
-   cd C:\Users\pande\Downloads\CONTRACT_IQ\contractiq\backend
+   cd backend
    .\.venv\Scripts\python.exe -m scripts.e2e_check setup
    .\.venv\Scripts\python.exe -m scripts.e2e_check facts
    ```
@@ -145,7 +145,7 @@ Optional, if asked about the trained models (offline, takes about a minute, prin
 test scores from the frozen split):
 
 ```powershell
-cd C:\Users\pande\Downloads\CONTRACT_IQ\contractiq\backend
+cd backend
 .\.venv\Scripts\python.exe -m scripts.train_classifier --task claim_type
 ```
 

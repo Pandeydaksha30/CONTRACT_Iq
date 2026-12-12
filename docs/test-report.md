@@ -44,8 +44,7 @@ today, unchanged apart from the interest tool's end date, which is covered by un
 
 ## 13 Nov 2026
 
-Everything below was run on this machine on 13 Nov 2026. Earlier results: docs/archive/END_TO_END_TEST_REPORT.md
-(12 Nov). Nothing here was tuned on the held-out evaluation questions or the frozen ML test set.
+Everything below was run on this machine on 13 Nov 2026. Nothing here was tuned on the held-out evaluation questions or the frozen ML test set.
 
 ## Unit and integration tests (backend)
 

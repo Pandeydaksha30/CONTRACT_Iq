@@ -1,14 +1,14 @@
 # Run ContractIQ locally (Windows, PowerShell)
 
-Verified on 13 Nov 2026 on this machine (migrations run to 0010 automatically when the backend starts). Project folder:
-`C:\Users\pande\Downloads\CONTRACT_IQ\contractiq`
+Run every command below from the project folder (the one that contains `backend`, `frontend`,
+`infra`, `scripts`). Shortcut in VS Code: Terminal > Run Task > *ContractIQ: Start all* (and *ContractIQ: Stop all*).
 
 ## Before you start
 
 - Docker Desktop is running.
-- `backend\.env` exists and contains `GEMINI_API_KEY=...` (never commit or show this file).
-- On this machine `backend\.venv` and `frontend\node_modules` already exist. On a new machine or
-  from the ZIP, do the first-time setup below once.
+- `backend\.env` exists and contains `GEMINI_API_KEY=...` (never commit or share this file).
+- `backend\.venv` and `frontend\node_modules` exist. If not (new machine or fresh copy), do the
+  first-time setup below once.
 
 ## First-time setup (new machine or extracted ZIP)
 
@@ -43,19 +43,19 @@ orders". The embedding model (~67 MB) downloads by itself on first use.
 **1. Database** (PostgreSQL 17 + pgvector):
 
 ```powershell
-docker compose -f C:\Users\pande\Downloads\CONTRACT_IQ\contractiq\infra\docker-compose.yml up -d
+docker compose -f infra\docker-compose.yml up -d
 ```
 
 **2. Backend** (FastAPI on port 8000; `-AllowDemo` lets fictional demo cases use the model):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File C:\Users\pande\Downloads\CONTRACT_IQ\contractiq\scripts\dev-api.ps1 -AllowDemo
+powershell -ExecutionPolicy Bypass -File scripts\dev-api.ps1 -AllowDemo
 ```
 
 **3. Website** (Next.js on port 3100):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File C:\Users\pande\Downloads\CONTRACT_IQ\contractiq\scripts\dev-web.ps1
+powershell -ExecutionPolicy Bypass -File scripts\dev-web.ps1
 ```
 
 Leave windows 2 and 3 open. Stop either with Ctrl+C.
@@ -72,7 +72,7 @@ Leave windows 2 and 3 open. Stop either with Ctrl+C.
 ## Check that everything works
 
 ```powershell
-cd C:\Users\pande\Downloads\CONTRACT_IQ\contractiq\backend
+cd backend
 .\.venv\Scripts\python.exe -m scripts.e2e_check setup
 .\.venv\Scripts\python.exe -m scripts.e2e_check facts
 .\.venv\Scripts\python.exe -m scripts.e2e_check hearing
@@ -92,14 +92,14 @@ one private test case to the demo user.
 Unit tests (250, about 3 minutes):
 
 ```powershell
-cd C:\Users\pande\Downloads\CONTRACT_IQ\contractiq\backend
+cd backend
 $env:CONTRACTIQ_REQUIRE_DB = "1"; .\.venv\Scripts\python.exe -m pytest -q
 ```
 
 ## Demo user
 
 Created by `scripts.e2e_check setup`. Email and password are in
-`C:\Users\pande\Downloads\CONTRACT_IQ\contractiq\data\demo-credentials.txt` (git-ignored).
+`data\demo-credentials.txt` (git-ignored).
 
 ## Signing up a new user by hand
 
@@ -107,7 +107,7 @@ No email provider is configured, so the confirmation email is written to a file 
 sent. After signing up, open the newest file in `data\outbox\` and open the link inside it:
 
 ```powershell
-Get-ChildItem C:\Users\pande\Downloads\CONTRACT_IQ\contractiq\data\outbox | Sort-Object LastWriteTime | Select-Object -Last 1 | Get-Content
+Get-ChildItem data\outbox | Sort-Object LastWriteTime | Select-Object -Last 1 | Get-Content
 ```
 
 ## Sample fictional documents
@@ -127,5 +127,5 @@ Get-ChildItem C:\Users\pande\Downloads\CONTRACT_IQ\contractiq\data\outbox | Sort
 
 ## Backup and restore
 
-A database backup made before the demo work: `data\backups\pre-demo-2026-11-12.dump`.
-Git checkpoint: branch `backup/pre-demo-2026-11-12` and tag `checkpoint-pre-demo`.
+On the original machine only: a database backup made before the demo work is in
+`data\backups\pre-demo-2026-11-12.dump` (not shared). Git checkpoint: branch `backup/pre-demo-2026-11-12` and tag `checkpoint-pre-demo`.

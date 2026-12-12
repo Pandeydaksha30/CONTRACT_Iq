@@ -1,4 +1,4 @@
-#ContractIQ
+# ContractIQ
 
 Real-estate contract intelligence and legal dispute support for home buyers in India.
 
@@ -66,12 +66,11 @@ frontend/           Next.js website
   components/       shared UI pieces
   lib/              API clients used by the pages
 docs/               all documentation (table below)
-infra/              local database, Docker stack, deploy / backup / restore scripts
+infra/              local database (Docker) and data import / export scripts
 demo/               fictional sample documents to try the app
 benchmark/          frozen train / validation / test split of the orders
 data/               trained classifiers (tracked); uploads and model cache (not tracked)
 scripts/            start the API and website locally (PowerShell)
-render.yaml         Render deployment blueprint
 ```
 
 ### Backend packages (`backend/app/`)
@@ -117,22 +116,30 @@ render.yaml         Render deployment blueprint
 | `calculator.md` | Interest formulas, legal sources, worked examples |
 | `model-training.md`, `model-evaluation.md` | Prediction models and their results |
 | `security.md` | Security controls and known gaps |
-| `deployment.md` | Vercel + Render, Docker, or one server |
 | `live-progress.md` | Optional live case progress through Convex: setup and privacy |
 | `test-report.md` | What was tested and how |
 | `project-evolution.md` | Problem statement; mid-viva vs final comparison |
 | `components/` | Notes per component (search, hearing, citations, extraction, ...) |
-| `archive/` | Older status reports and the mid-viva eContractIQ code |
+| `archive/midviva/` | The mid-viva eContractIQ prototype: code and architecture |
 
 ## How to run (Windows, PowerShell)
 
 Needs Python 3.12 with [uv](https://docs.astral.sh/uv/), Node 20+, Docker Desktop and Tesseract OCR.
 
+First time only:
+
 ```powershell
-docker compose -f infra/docker-compose.yml up -d     # database
-cd backend; uv sync; copy .env.example .env           # add GEMINI_API_KEY to .env
-cd ..; .\scripts\dev-api.ps1 -AllowDemo                # API on http://localhost:8000/docs
-.\scripts\dev-web.ps1                                  # website on http://localhost:3100 (new terminal)
+copy backend\.env.example backend\.env                 # then put your GEMINI_API_KEY in backend\.env
+cd backend; uv sync --frozen; cd ..                     # Python packages
+cd frontend; npm ci; cd ..                              # website packages
+```
+
+Every time (three terminals, or VS Code: Terminal > Run Task > *ContractIQ: Start all*):
+
+```powershell
+.\scripts\dev-db.ps1                                    # database (Docker)
+.\scripts\dev-api.ps1 -AllowDemo                        # API on http://localhost:8000/docs
+.\scripts\dev-web.ps1                                   # website on http://localhost:3100
 ```
 
 Full details, including loading the order database: `docs/run-local.md`.
